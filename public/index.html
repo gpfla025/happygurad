@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16364b"><meta name="description" content="엠금융서비스 라온사업부 업무지원센터">
+<title>라온사업부 업무지원센터</title>
+<link rel="icon" href="assets/mfs.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문으로 이동</a>
+<header class="portal-header">
+  <div class="header-shell">
+    <a class="portal-brand" href="#home" aria-label="라온사업부 업무지원 홈"><img src="assets/mfs.png" alt=""><span><strong>엠금융서비스</strong><small>라온사업부 업무지원</small></span></a>
+    <nav class="desktop-nav" aria-label="주 메뉴">
+      <a href="#home" data-route="home">홈</a><a href="#insurance" data-route="insurance">보험사 전산</a><a href="#forms" data-route="forms">신청·양식</a><a href="#support" data-route="support">업무지원</a><a href="#booking" data-route="booking">복지</a>
+    </nav>
+    <div class="search-wrap">
+      <form id="searchForm" role="search"><span class="search-symbol" data-ui-icon="search" aria-hidden="true"></span><input id="globalSearch" type="search" aria-label="업무 검색" placeholder="보험사·업무 검색" autocomplete="off" aria-controls="searchResults" aria-expanded="false" enterkeyhint="search"><button id="searchClear" type="button" hidden aria-label="검색 지우기">×</button><button type="submit" class="search-submit" aria-label="검색 결과 보기">검색</button></form>
+      <div id="searchResults" class="search-results" hidden aria-live="polite" aria-label="업무 검색 결과"></div>
+    </div>
+    <a href="mobile-preview.html" class="preview-link" target="_blank" rel="noopener">모바일 보기</a>
+  </div>
+</header>
+<nav class="mobile-nav" aria-label="모바일 주 메뉴">
+  <a href="#home" data-route="home"><span data-ui-icon="home" aria-hidden="true"></span>홈</a>
+  <a href="#insurance" data-route="insurance"><span data-ui-icon="shield" aria-hidden="true"></span>보험사</a>
+  <a href="#forms" data-route="forms"><span data-ui-icon="clipboardCheck" aria-hidden="true"></span>신청</a>
+  <a href="#support" data-route="support"><span data-ui-icon="grid" aria-hidden="true"></span>업무지원</a>
+  <a href="#booking" data-route="booking"><span data-ui-icon="handHeart" aria-hidden="true"></span>복지</a>
+</nav>
+<div id="main-content">
+<main id="home" class="portal-page" aria-label="업무지원센터 홈">
+  <section class="work-notice" aria-labelledby="work-notice-title">
+    <div class="work-notice-heading"><span class="work-notice-icon" data-ui-icon="calendar" aria-hidden="true"></span><h2 id="work-notice-title">주요 일정 안내</h2><span id="workNoticeMonth" class="work-notice-month"></span></div>
+    <div class="work-notice-items"><div class="work-notice-item"><span>시상 지급일</span><strong id="bonusDate">조회 중</strong></div><div class="work-notice-item"><span>급여 지급일</span><strong id="salaryDate">조회 중</strong></div></div>
+    <a class="text-link work-notice-more" href="#schedule">전체 일정</a>
+  </section>
+  <section class="quick-section" aria-labelledby="quick-title">
+    <div class="section-title"><h2 id="quick-title">업무 전산 바로가기</h2><a class="text-link" href="#support">업무지원 전체</a></div>
+    <div id="quickGrid" class="quick-grid"></div>
+    <a id="homeMpasTraining" hidden class="mpas-training-link" href="https://zesty-entrance-b92.notion.site/MPAS-439ca44d6aef802589e1d930037829e7?source=copy_link" target="_blank" rel="noopener noreferrer">
+      <span class="mpas-training-icon" data-ui-icon="playCircle" aria-hidden="true"></span>
+      <span class="mpas-training-copy"><strong>MPAS 신전산 교육영상</strong><small>설계사 교육자료</small></span>
+      <span class="mpas-training-action">영상 보기</span>
+    </a>
+    <div class="mpas-guide-tools" id="mpasGuideTools" hidden>
+      <button type="button" id="mpasGuideAgain" class="mpas-guide-again">MPAS 최초 로그인 안내 다시 보기</button>
+    </div>
+  </section>
+  <section class="primary-work-section" aria-labelledby="primary-work-title">
+    <div class="section-title"><h2 id="primary-work-title">주요 업무 바로가기</h2></div>
+    <div class="primary-work-grid">
+      <a id="homeClaim" class="primary-work-card" href="https://zesty-entrance-b92.notion.site/15eca44d6aef80cf9a90f0d5297e2453" target="_blank" rel="noopener noreferrer"><span class="service-icon" data-ui-icon="claim" aria-hidden="true"></span><span class="primary-work-copy"><strong>보험금 청구서</strong></span></a>
+      <a id="homeLibrary" class="primary-work-card" href="#library"><span class="service-icon" data-ui-icon="folder" aria-hidden="true"></span><span class="primary-work-copy"><strong>자료실</strong></span></a>
+      <a class="primary-work-card" href="#emergency" aria-label="보험사 긴급출동"><span class="service-icon" data-ui-icon="phone" aria-hidden="true"></span><span class="primary-work-copy"><strong>긴급출동</strong></span></a>
+    </div>
+  </section>
+  <div class="dashboard-grid">
+    <section class="panel insurer-panel">
+      <div class="section-title"><div><h2>보험사 전산</h2><p class="muted">보험사를 선택해 영업 전산으로 이동하세요.</p></div><a href="#insurance" class="text-link">전체보기</a></div>
+      <div class="ins-search-row"><label class="field-search"><span data-ui-icon="search" aria-hidden="true"></span><input id="homeInsSearch" type="search" placeholder="전체 보험사 검색" aria-label="보험사 검색" enterkeyhint="search"></label><button class="ins-clear" type="button" id="homeInsClear" aria-label="보험사 검색 지우기" hidden>×</button><span id="homeInsCount" class="record-count" aria-live="polite"></span></div>
+      <div class="ins-filters" aria-label="보험사 분류"><button data-ins-view="home" data-cat="손해보험" class="active">손해보험 <span>12</span></button><button data-ins-view="home" data-cat="생명보험">생명보험 <span>18</span></button><button data-ins-view="home" data-cat="favorite">즐겨찾기 ★</button></div>
+      <div id="homeInsGrid" class="ins-grid"></div>
+    </section>
+    <aside class="dashboard-side">
+      <section class="panel request-panel">
+        <div class="section-title"><h2>신청·양식</h2><a class="text-link" href="#forms">전체보기</a></div>
+        <div id="homeForms" class="compact-links"></div>
+      </section>
+      <section class="resort-card">
+        <div class="resort-info"><p class="eyebrow">복지 시설</p><h2>제주도 숙소</h2><p>차량 사용별 예약 가능일 확인</p><a class="resort-action" href="#booking">예약 가능일 확인</a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<main id="insurance" class="portal-page" hidden>
+  <div class="breadcrumb"><a href="#home">홈</a><span>/</span> 보험사 전산</div>
+  <div class="page-heading"><div><h1>보험사 전산</h1><p>생명보험·손해보험 30개 영업 전산을 빠르게 찾으세요.</p></div></div>
+  <section class="panel full-insurer-panel">
+    <div class="ins-search-row"><label class="field-search wide-search"><span data-ui-icon="search" aria-hidden="true"></span><input id="allInsSearch" type="search" placeholder="전체 보험사 검색" aria-label="보험사 이름으로 검색"></label><button class="ins-clear" type="button" id="allInsClear" aria-label="보험사 검색 지우기" hidden>×</button><span id="allInsCount" class="record-count" aria-live="polite"></span></div>
+    <div class="ins-filters" aria-label="보험사 분류"><button data-ins-view="all" data-cat="all" class="active">전체 <span>30</span></button><button data-ins-view="all" data-cat="손해보험">손해보험 <span>12</span></button><button data-ins-view="all" data-cat="생명보험">생명보험 <span>18</span></button><button data-ins-view="all" data-cat="favorite">즐겨찾기 ★</button></div>
+    <div id="allInsGrid" class="ins-grid full-ins-grid"></div>
+    <p class="source-note">기존 홈페이지의 전산 주소를 이관했습니다. 접속, 보안 프로그램 및 모바일 호환성은 보험사 정책에 따라 다를 수 있습니다.</p>
+  </section>
+</main>
+<main id="forms" class="portal-page" hidden>
+  <div class="breadcrumb"><a href="#home">홈</a><span>/</span> 신청·양식</div>
+  <div class="page-heading"><div><h1>신청·양식</h1><p>업무에 필요한 신청서를 확인하고 기존 양식으로 제출하세요.</p></div></div>
+  <section class="commission-highlight"><div><p class="eyebrow">신규 위촉</p><h2>위촉 진행 안내</h2><p>입사지원서 제출부터 경력 확인, 보증보험 및 위촉까지 순서대로 진행하세요.</p></div><a class="portal-primary" href="#commission">위촉 절차 보기</a></section>
+  <div id="formsGrid" class="service-grid"></div>
+  <div class="notice neutral-note"><span class="noticeicon">i</span><span>신청은 기존 Google Forms·Notion에서 진행합니다. 이 홈페이지에서 개인정보를 별도로 수집하지 않습니다.</span></div>
+</main>
+<main id="commission" class="portal-page" hidden>
+  <div class="breadcrumb"><a href="#home">홈</a><span>/</span><a href="#forms">신청·양식</a><span>/</span> 위촉</div>
+  <div class="page-heading"><div><h1>위촉 진행하기</h1><p>기존 위촉 업무 절차와 매뉴얼을 확인하세요.</p></div><a class="light-button" href="#forms">신청·양식 목록</a></div>
+  <div id="commissionSteps" class="commission-steps"></div>
+  <div class="notice neutral-note"><span class="noticeicon">i</span>위촉 비용과 제출 서류 등 운영 기준은 기존 담당자 안내를 확인해 주세요.</div>
+</main>
+<main id="support" class="portal-page" hidden>
+  <div class="breadcrumb"><a href="#home">홈</a><span>/</span> 업무지원</div>
+  <div class="page-heading"><div><h1>업무지원</h1><p>업무에 필요한 공공기관·보험 관련 사이트와 자료를 확인하세요.</p></div></div>
+  <div class="support-hero"><a id="libraryLink" class="support-feature" href="#library"><span class="service-icon" data-ui-icon="folder" aria-hidden="true"></span><div><strong>자료실</strong><small>기존 업무 자료 열기</small></div></a><a href="#emergency" class="support-feature"><span class="service-icon" data-ui-icon="phone" aria-hidden="true"></span><div><strong>보험사 긴급출동</strong><small>보험사별 전화번호 및 연결</small></div></a><a href="#schedule" class="support-feature"><span class="service-icon" data-ui-icon="calendar" aria-hidden="true"></span><div><strong>주요 일정 안내</strong><small>일정 조회 화면</small></div></a></div>
+  <section class="panel directory-panel"><div class="section-title"><h2>기관 및 업무 사이트</h2></div><div id="supportGrid" class="directory-grid"></div></section>
+  <section class="panel directory-panel"><div class="section-title"><h2>업무 매뉴얼</h2></div><div id="supportManuals" class="directory-grid"></div></section>
+</main>
+<main id="library" class="portal-page" hidden>
+  <div class="breadcrumb"><a href="#home">홈</a><span>/</span><a href="#support">업무지원</a><span>/</span> 자료실</div>
+  <div class="page-heading"><div><h1>자료실</h1><p>필요한 업무 자료를 검색하고 원본을 확인하세요.</p></div><a id="libraryOriginal" class="light-button" href="https://zesty-entrance-b92.notion.site/raon-posting-site" target="_self" rel="noopener noreferrer">노션 자료실 열기</a></div>
+  <section class="panel library-panel" aria-label="업무 자료 목록">
+    <div class="ins-search-row library-search-row"><label class="field-search"><span data-ui-icon="search" aria-hidden="true"></span><input id="librarySearch" type="search" placeholder="자료 이름 검색" aria-label="자료 이름 검색" autocomplete="off"></label><button class="ins-clear" type="button" id="libraryClear" aria-label="자료 검색 지우기" hidden>×</button><span id="libraryCount" class="record-count" aria-live="polite"></span></div>
+    <div id="libraryFilters" class="ins-filters library-filters" aria-label="자료 분류"></div>
+    <div class="library-list-head"><span id="libraryStatus" role="status">자료 목록 조회 중</span><button class="text-link" id="libraryRefresh" type="button">새로고침</button></div>
+    <div id="libraryList" class="library-list" aria-live="polite"></div>
+  </section>
+</main>
+<main id="emergency" class="portal-page" hidden>
+  <div class="breadcrumb"><a href="#home">홈</a><span>/</span><a href="#support">업무지원</a><span>/</span> 보험사 긴급출동</div>
+  <div class="page-heading"><div><h1>보험사 긴급출동</h1><p>차량 사고나 고장 시 가입한 보험사의 연락처를 확인하세요.</p></div></div>
+  <section class="panel emergency-panel">
+    <div class="ins-search-row emergency-search-row"><label class="field-search wide-search"><span data-ui-icon="search" aria-hidden="true"></span><input id="emergencySearch" type="search" placeholder="보험사 또는 전화번호 검색" aria-label="보험사 또는 전화번호 검색"></label><button class="ins-clear" type="button" id="emergencyClear" aria-label="긴급출동 검색 지우기" hidden>×</button><span id="emergencyCount" class="record-count" aria-live="polite"></span></div>
+    <div id="emergencyGrid" class="emergency-grid"></div>
+    <p class="source-note">가입한 자동차보험의 긴급출동 특약 및 보험사 안내에 따라 이용할 수 있습니다.</p>
+  </section>
+</main>
+<main id="schedule" class="portal-page" hidden>
+  <div class="breadcrumb"><a href="#home">홈</a><span>/</span> 주요 일정 안내</div>
+  <div class="page-heading"><div><h1>주요 일정 안내</h1><p>급여·시상 지급일 등 주요 업무 일정과 공지를 확인하세요.</p></div></div>
+  <section class="panel schedule-preview"><div class="schedule-toolbar"><div class="schedule-month-nav"><button id="schedulePrev" type="button" aria-label="이전 달">‹</button><h2 id="scheduleMonth">월간 일정</h2><button id="scheduleNext" type="button" aria-label="다음 달">›</button></div><button id="scheduleToday" class="light-button" type="button">이번 달</button></div><div class="schedule-status-row"><span id="scheduleStatus" aria-live="polite">주요 일정을 조회하는 중입니다.</span><button id="scheduleRefresh" type="button" class="light-button">새로고침</button></div><div class="schedule-weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="scheduleDays" class="schedule-days"></div><div class="schedule-list-heading"><h2 id="scheduleListTitle">월간 일정</h2><button type="button" class="text-link" id="scheduleShowAll" hidden>전체 보기</button></div><div id="scheduleList" class="schedule-list" aria-live="polite"></div></section>
+</main>
+<main id="search" class="portal-page" hidden><div class="breadcrumb"><a href="#home">홈</a><span>/</span> 검색</div><div class="page-heading"><div><h1>검색 결과</h1><p id="searchSummary"></p></div></div><div id="fullResults" class="service-grid"></div></main>
+<main id="booking" class="booking-page" hidden>
+  <div class="crumb"><a href="#home">홈</a><span>/</span> 복지</div>
+  <section class="intro booking-intro"><div><p class="eyebrow">제주도 숙소</p><h1>복지</h1><p>차량 선택부터 시작해 예약 신청을 진행해 주세요.</p></div></section>
+  <section id="vehicleStep" class="panel vehicle-step" aria-labelledby="vehicleTitle">
+    <div class="booking-stage-heading">
+      <span class="booking-stage-number" aria-hidden="true">1</span>
+      <div><h2 id="vehicleTitle">차량 사용 여부를 먼저 선택해 주세요</h2><p>차량 사용 여부에 따라 예약할 수 있는 날짜가 달라집니다.</p></div>
+      <span class="vehicle-status" id="vehicleStatus" role="status">선택 필수</span>
+    </div>
+    <fieldset class="car-choice"><legend class="visually-hidden">차량 사용 여부</legend>
+      <div class="car-options">
+        <label><span class="vehicle-option-icon" data-ui-icon="car" aria-hidden="true"></span><span class="vehicle-option-copy"><strong>차량 사용</strong><small>차량을 이용할 예정이에요</small></span><input id="carYes" type="radio" name="car" value="yes"></label>
+        <label><span class="vehicle-option-icon" data-ui-icon="carOff" aria-hidden="true"></span><span class="vehicle-option-copy"><strong>차량 미사용</strong><small>차량을 이용하지 않아요</small></span><input id="carNo" type="radio" name="car" value="no"></label>
+      </div>
+    </fieldset>
+  </section>
+  <div class="layout">
+   <section class="panel calendar-panel" aria-labelledby="calendarTitle">
+    <div class="booking-stage-heading calendar-stage-heading">
+      <span class="booking-stage-number" aria-hidden="true">2</span>
+      <div><h2 id="calendarTitle">예약 날짜 선택</h2><p id="calendarStepHint" aria-live="polite">차량 사용 여부를 선택하면 달력이 열립니다.</p></div>
+      <span class="calendar-stage-icon" data-ui-icon="calendar" aria-hidden="true"></span>
+    </div>
+    <div class="vehicle-gate" id="vehicleGate">
+      <span class="vehicle-gate-icon" data-ui-icon="lock" aria-hidden="true"></span>
+      <strong>차량 선택 후 예약 가능일을 확인할 수 있어요</strong>
+      <p>먼저 위에서 차량 사용 또는 미사용을 선택해 주세요.</p>
+      <button id="chooseVehicle" type="button" class="vehicle-gate-button">차량 사용 여부 선택하기</button>
+    </div>
+    <div id="calendarContent" hidden>
+      <div class="booking-period"><span>체크인 신청 가능 기간</span><strong id="range"></strong><small id="checkoutRange"></small></div>
+      <div class="notice live-notice" role="status"><span class="noticeicon">i</span><span id="availabilityText">최신 예약 정보를 조회하는 중입니다.</span><button type="button" class="light-button availability-refresh" id="availabilityRefresh">새로고침</button></div>
+      <div class="monthheader"><button id="prev" class="iconbutton" aria-label="이전 달">‹</button><div><h2 id="monthlabel"></h2><div id="monthtabs" class="monthtabs" aria-label="신청 가능 월"></div></div><button id="next" class="iconbutton" aria-label="다음 달">›</button></div>
+      <div class="legend"><span><i class="ok"></i>예약가능</span><span><i class="pending"></i>예약</span><span><i class="confirmed"></i>예약확정</span><span><i class="blocked"></i>예약불가</span><span><i class="carRestricted"></i>차량 미사용만 가능</span></div>
+      <div class="calendar weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div id="days" class="calendar days"></div>
+      <div id="calendarMessage" class="calendar-message" role="status" hidden></div>
+      <button id="reviewBooking" class="primary full review-booking" type="button" hidden>선택한 날짜 확인 및 신청하기</button>
+      <div class="calendarfoot"><span>예약 = 접수 후 확정 전</span><span>마지막 달 이후 1~7일은 체크아웃 전용입니다.</span></div>
+    </div>
+   </section>
+   <aside class="side">
+    <section id="bookingSelection" class="panel selection" aria-labelledby="bookingSelectionTitle">
+      <div class="booking-stage-heading selection-stage-heading"><span class="booking-stage-number" aria-hidden="true">3</span><div><h2 id="bookingSelectionTitle" tabindex="-1">예약 신청</h2><p>선택한 날짜를 확인하고 구글폼을 제출해 주세요.</p></div></div>
+      <div class="datefields"><div><span>체크인</span><strong id="startlabel">날짜 선택</strong></div><div><span>체크아웃</span><strong id="endlabel">날짜 선택</strong></div></div>
+      <div class="nights"><span>숙박 기간</span><strong id="nightcount">선택 전</strong></div><div class="car-summary"><span>차량 사용 여부</span><strong id="carlabel">선택 전</strong></div>
+      <p id="feedback" class="feedback" aria-live="polite">차량 사용 여부를 먼저 선택해 주세요.</p>
+      <a class="primary full" id="apply" aria-disabled="true" tabindex="-1">구글폼 신청하기</a>
+      <button class="clear full" id="reset">날짜 다시 선택</button>
+      <p class="secure"><span class="lock" data-ui-icon="lock" aria-hidden="true"></span> 개인정보는 기존 Google Forms에서 수집합니다.</p>
+    </section>
+    <section class="panel kakao-card"><h2>신청서 제출 후 꼭 확인!</h2><p><strong>구글폼 제출만으로 예약이 확정되지 않습니다.</strong> 카카오톡 채널을 추가한 뒤 예약 신청 완료 메시지를 보내주세요.</p><a href="https://pf.kakao.com/_kizts" target="_blank" rel="noopener noreferrer" class="kakao full">카카오톡 채널 열기</a><small>이미 채널을 추가했다면 메시지만 보내주세요.</small></section>
+    <section class="panel rules"><h2>예약 안내</h2><ul><li>체크인은 당월과 다음 두 달, 체크아웃은 그다음 달 7일까지 가능합니다.</li><li>확정 전 예약도 중복 접수를 방지합니다.</li><li>연속 예약 두 건 모두 차량 사용일 경우 당일 체크인·체크아웃은 불가능합니다.</li><li>둘 중 한 예약이라도 차량 미사용이면 당일 입실이 가능합니다.</li><li>시설 점검 및 별도 차단일은 예약할 수 없습니다.</li></ul></section>
+   </aside>
+  </div>
+
+</main>
+
+</div>
+<footer class="portal-footer"><div><img src="assets/mfs.png" alt=""><span>엠금융서비스 라온사업부 업무지원센터</span></div></footer>
+<dialog id="mpasIntroDialog" class="mpas-intro-dialog" aria-labelledby="mpasIntroTitle" aria-describedby="mpasIntroDescription">
+  <div class="mpas-intro-header">
+    <span class="mpas-intro-icon" data-ui-icon="dashboard" aria-hidden="true"></span>
+    <div class="mpas-intro-heading"><h2 id="mpasIntroTitle">MPAS 최초 로그인 안내</h2><p id="mpasIntroDescription">신전산 첫 이용 시 확인해 주세요.</p></div>
+    <button type="button" class="mpas-dialog-x" id="mpasCloseX" aria-label="안내 닫기" autofocus><span data-ui-icon="close" aria-hidden="true"></span></button>
+  </div>
+  <div class="mpas-intro-body">
+    <dl class="mpas-login-guide">
+      <div><dt>아이디</dt><dd>맨 앞의 M을 제외하고 사번만 입력해 주세요.</dd></div>
+      <div><dt>초기 비밀번호</dt><dd>사내 밴드의 최초 로그인 안내 공지를 확인해 주세요.<a id="mpasBandGuide" class="mpas-band-guide" href="https://band.us/" target="_blank" rel="noopener noreferrer">네이버 밴드 열기</a></dd></div>
+      <div><dt>새 비밀번호 설정</dt><dd>로그인 버튼을 누르면 나타나는 설정 창에서 새 비밀번호로 변경해 주세요.</dd></div>
+    </dl>
+    <label class="mpas-skip-option"><input type="checkbox" id="mpasSkipIntro"><span>다음부터 안내 없이 바로 접속하기</span></label>
+  </div>
+  <div class="mpas-intro-actions">
+    <button type="button" id="mpasCloseButton" class="light-button">닫기</button>
+    <a id="mpasContinue" class="portal-primary" href="https://mpas.emfs.co.kr/login" target="_blank" rel="noopener noreferrer">MPAS 로그인하기</a>
+  </div>
+</dialog>
+<script type="module" src="portal.js"></script><script type="module" src="library.mjs"></script><script type="module" src="schedule.mjs"></script><script type="module" src="app.js"></script>
+</body></html>

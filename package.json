@@ -1,0 +1,8 @@
+{
+  "name": "raon-work-support-netlify",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/api.test.mjs"
+  }
+}
