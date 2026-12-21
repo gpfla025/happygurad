@@ -88,7 +88,7 @@
   <div class="page-heading"><div><h1>신청·양식</h1><p>업무에 필요한 신청서를 확인하고 기존 양식으로 제출하세요.</p></div></div>
   <section class="commission-highlight"><div><p class="eyebrow">신규 위촉</p><h2>위촉 진행 안내</h2><p>입사지원서 제출부터 경력 확인, 보증보험 및 위촉까지 순서대로 진행하세요.</p></div><a class="portal-primary" href="#commission">위촉 절차 보기</a></section>
   <div id="formsGrid" class="service-grid"></div>
-  <div class="notice neutral-note"><span class="noticeicon">i</span><span>신청은 기존 Google Forms·Notion에서 진행합니다. 이 홈페이지에서 개인정보를 별도로 수집하지 않습니다.</span></div>
+  <div class="notice neutral-note"><span class="noticeicon">i</span><span>신청은 기존 Google Forms·Notion에서 진행합니다. 신청서의 개인정보는 해당 서비스에서 처리됩니다.</span></div>
 </main>
 <main id="commission" class="portal-page" hidden>
   <div class="breadcrumb"><a href="#home">홈</a><span>/</span><a href="#forms">신청·양식</a><span>/</span> 위촉</div>
@@ -187,7 +187,22 @@
 </main>
 
 </div>
-<footer class="portal-footer"><div><img src="assets/mfs.png" alt=""><span>엠금융서비스 라온사업부 업무지원센터</span></div></footer>
+<footer class="portal-footer"><div><img src="assets/mfs.png" alt=""><span>엠금융서비스 라온사업부 업무지원센터</span></div><div class="footer-actions"><button class="feedback-open" id="openSiteFeedback" type="button"><span data-ui-icon="message" aria-hidden="true"></span>오류·개선사항 보내기</button><button class="privacy-open" id="openPrivacySettings" type="button">개인정보·이용 통계 안내</button></div></footer>
+<aside id="analyticsConsent" class="analytics-consent" aria-labelledby="analyticsConsentTitle" hidden>
+  <div><h2 id="analyticsConsentTitle">홈페이지 이용 통계</h2><p>홈페이지 개선을 위해 Google Analytics(쿠키 사용)로 메뉴 이용 횟수 등을 수집합니다. 동의하지 않아도 모든 업무 기능을 사용할 수 있습니다.</p><button type="button" class="privacy-link" id="consentDetails">자세히 보기</button></div>
+  <div class="analytics-consent-actions"><button type="button" class="analytics-decline" id="declineAnalytics">동의 안 함</button><button type="button" class="analytics-accept" id="acceptAnalytics">동의함</button></div>
+</aside>
+<dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
+  <header><h2 id="privacyTitle">개인정보·이용 통계 안내</h2><button type="button" class="site-feedback-close" id="closePrivacySettings" aria-label="닫기"><span data-ui-icon="close" aria-hidden="true"></span></button></header>
+  <div class="privacy-body">
+    <h3>이용 통계 (선택)</h3><p>엠금융서비스 라온사업부 업무지원센터는 홈페이지 개선을 목적으로 Google Analytics 4를 사용합니다. 동의한 경우 메뉴 조회 및 클릭, 검색 기능 사용 횟수, 파일 링크 클릭, 화면 스크롤 등의 통계를 Google에 전송합니다. Google의 기본 통계에는 쿠키 식별자, 브라우저·기기 정보, 대략적인 위치 등이 포함될 수 있습니다.</p>
+    <p>검색어 원문, 사번, 고객정보, 연락처, 의견 본문, 예약 날짜와 차량 선택 정보는 이용 통계 이벤트에 포함하지 않습니다. 광고 개인 맞춤설정과 Google 신호 데이터는 사용하지 않는 설정으로 운영합니다.</p>
+    <p><a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 정보 수집·처리 안내</a> · <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p>
+    <h3>신청 및 의견 접수</h3><p>예약 및 각종 신청의 개인정보는 연결된 외부 신청 양식에서 처리됩니다. 오류·개선사항은 Netlify Forms를 통해 접수되어 홈페이지 운영 담당자가 확인 및 개선에 이용합니다. 의견에는 개인 및 고객정보, 계정정보를 입력하지 마세요. 문의 및 처리 요청은 업무지원센터의 오류·개선사항 보내기를 이용해 주세요.</p>
+    <h3>통계 수집 선택</h3><p id="analyticsPreference" role="status">통계 수집 동의 여부를 선택해 주세요.</p><p>선택은 이 브라우저에 저장되며 언제든지 아래에서 변경할 수 있습니다. 동의하지 않아도 이용에 제한이 없습니다.</p>
+    <div class="analytics-consent-actions"><button type="button" class="analytics-decline" id="privacyDecline">동의 안 함</button><button type="button" class="analytics-accept" id="privacyAccept">동의함</button></div>
+  </div>
+</dialog>
 <dialog id="mpasIntroDialog" class="mpas-intro-dialog" aria-labelledby="mpasIntroTitle" aria-describedby="mpasIntroDescription">
   <div class="mpas-intro-header">
     <span class="mpas-intro-icon" data-ui-icon="dashboard" aria-hidden="true"></span>
@@ -207,5 +222,32 @@
     <a id="mpasContinue" class="portal-primary" href="https://mpas.emfs.co.kr/login" target="_blank" rel="noopener noreferrer">MPAS 로그인하기</a>
   </div>
 </dialog>
-<script type="module" src="portal.js"></script><script type="module" src="library.mjs"></script><script type="module" src="schedule.mjs"></script><script type="module" src="app.js"></script>
+<dialog id="siteFeedbackDialog" class="site-feedback-dialog" aria-labelledby="siteFeedbackTitle">
+  <div class="site-feedback-header" id="siteFeedbackHeader">
+    <div><h2 id="siteFeedbackTitle">오류·개선사항 보내기</h2><p>업무지원센터 이용 중 불편했던 점을 알려 주세요.</p></div>
+    <button type="button" class="site-feedback-close" id="closeSiteFeedback" aria-label="닫기"><span data-ui-icon="close" aria-hidden="true"></span></button>
+  </div>
+  <form id="siteFeedbackForm" name="site-feedback" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="site-feedback"><p hidden aria-hidden="true"><label>입력하지 마세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <label class="feedback-field" for="siteFeedbackCategory"><span>의견 종류</span>
+      <select name="category" id="siteFeedbackCategory" required><option value="오류 신고">오류 신고</option><option value="개선 제안">개선 제안</option><option value="기타 의견">기타 의견</option></select>
+    </label>
+    <label class="feedback-field" for="siteFeedbackPage"><span>발생 화면</span>
+      <select name="page" id="siteFeedbackPage" required><option value="홈">홈</option><option value="보험사 전산">보험사 전산</option><option value="신청·양식">신청·양식</option><option value="위촉">위촉</option><option value="업무지원">업무지원</option><option value="복지">복지</option><option value="자료실">자료실</option><option value="긴급출동">긴급출동</option><option value="주요 일정">주요 일정</option><option value="검색">검색</option><option value="기타">기타</option></select>
+    </label>
+    <label class="feedback-field" for="siteFeedbackMessage"><span>상세 내용</span>
+      <textarea name="message" id="siteFeedbackMessage" rows="5" maxlength="1000" minlength="5" required placeholder="예: 어떤 버튼을 눌렀는데 화면이 열리지 않았어요."></textarea>
+    </label>
+    <p class="site-feedback-privacy">이름, 전화번호, 고객정보, 계정정보는 입력하지 마세요.</p>
+    <p id="siteFeedbackStatus" class="site-feedback-status" role="status" aria-live="polite" hidden></p>
+    <button type="submit" id="sendSiteFeedback" class="site-feedback-submit">의견 보내기</button>
+  </form>
+  <section id="siteFeedbackComplete" class="site-feedback-complete" hidden>
+    <div class="site-feedback-check" aria-hidden="true">✓</div>
+    <h2 id="siteFeedbackCompleteTitle" tabindex="-1">제출이 완료되었습니다.</h2>
+    <p class="site-feedback-thanks">감사합니다.</p>
+    <button type="button" id="confirmSiteFeedback" class="site-feedback-submit">확인</button>
+  </section>
+</dialog>
+<script type="module" src="portal.js"></script><script type="module" src="feedback.js"></script><script type="module" src="library.mjs"></script><script type="module" src="schedule.mjs"></script><script type="module" src="app.js"></script><script type="module" src="analytics.mjs"></script>
 </body></html>

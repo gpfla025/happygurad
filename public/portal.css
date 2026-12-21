@@ -271,3 +271,62 @@ body:has(.mpas-intro-dialog[open]){overflow:hidden}
  .mpas-intro-actions{padding:14px 17px 18px}
  .mpas-guide-again{font-size:12px}
 }
+
+/* Feedback controls. */
+.feedback-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 15px;border:1px solid #c8dbe1;border-radius:9px;background:white;color:#235473;font-weight:750;font-size:14px;white-space:nowrap}
+.feedback-open .line-icon{width:19px;height:19px}
+.feedback-open:hover{border-color:#277d87;background:#edf6f6}
+.feedback-open:focus-visible,.site-feedback-dialog :is(button,select,textarea):focus-visible{outline:3px solid #277d87;outline-offset:2px}
+.site-feedback-dialog{box-sizing:border-box;color:var(--ink);width:min(480px,calc(100% - 28px));max-height:calc(100dvh - 32px);max-height:min(750px,calc(100dvh - 28px));padding:0;border:1px solid #c8dbe1;border-radius:17px;box-shadow:0 18px 70px #1833484d;overflow:auto;overscroll-behavior:contain;background:white}
+.site-feedback-dialog::backdrop{background:rgba(13,35,49,.58)}
+body:has(.site-feedback-dialog[open]){overflow:hidden}
+.site-feedback-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 22px 16px;border-bottom:1px solid var(--border)}
+.site-feedback-header h2{font-size:22px;font-weight:800;line-height:1.35;margin:0 0 5px;letter-spacing:-.035em}
+.site-feedback-header p{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+.site-feedback-close{float:none;flex:0 0 42px;height:42px;display:grid;place-items:center;background:#f1f5f8;color:var(--ink);border:0;border-radius:9px}
+#siteFeedbackForm{display:grid;gap:14px;padding:18px 22px 22px}
+.feedback-field{display:grid;gap:6px;text-align:left}
+.feedback-field>span{font-size:15px;font-weight:750;color:var(--ink)}
+.feedback-field select,.feedback-field textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cddbe4;border-radius:9px;background:#fbfcfd;color:var(--ink);font:inherit;font-size:16px;min-height:46px}
+.feedback-field textarea{min-height:115px;resize:vertical;line-height:1.55}
+.site-feedback-privacy,.site-feedback-preview{font-size:13px;color:#596d7b;line-height:1.55;margin:0}
+.site-feedback-preview{border-radius:8px;background:#f0f6f8;padding:10px}
+.site-feedback-status{font-size:14px;font-weight:650;line-height:1.5;margin:0;color:#17695c}
+.site-feedback-status[data-error=true]{color:#a4372e}
+.site-feedback-submit{width:100%;min-height:48px;border:0;border-radius:9px;background:#1a5072;color:#fff;font-size:16px;font-weight:750}
+.site-feedback-submit:disabled{opacity:.65;cursor:default}
+@media(max-width:760px){.feedback-open{width:100%;white-space:normal;min-height:48px;font-size:15px}.site-feedback-header{padding:17px 16px 14px}.site-feedback-header h2{font-size:20px}#siteFeedbackForm{padding:15px 16px 18px;gap:12px}}
+
+/* Feedback confirmation replaces the entire form. */
+#siteFeedbackHeader[hidden],#siteFeedbackForm[hidden],#siteFeedbackComplete[hidden]{display:none!important}
+.site-feedback-complete{display:grid;justify-items:center;align-content:center;gap:14px;padding:40px 24px 24px;text-align:center}
+.site-feedback-check{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:#e6f3f0;color:#207e72;font-size:42px;font-weight:800;line-height:1}
+.site-feedback-complete h2{font-size:clamp(20px,5vw,25px);line-height:1.4;letter-spacing:-.035em;margin:8px 0 0;color:var(--ink)}
+.site-feedback-thanks{font-size:18px;line-height:1.5;color:var(--muted);margin:0 0 12px}
+.site-feedback-complete .site-feedback-preview{width:100%;box-sizing:border-box}
+.site-feedback-complete .site-feedback-submit{margin-top:8px}
+@media(max-width:480px){.site-feedback-complete{padding:36px 18px 18px}}
+
+/* Optional analytics consent and privacy notice. */
+.footer-actions{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px}
+.privacy-open,.privacy-link{border:0;background:transparent;color:#235473;font-size:14px;font-weight:700;text-decoration:underline;min-height:42px;padding:6px 8px}
+.analytics-consent[hidden]{display:none!important}
+.analytics-consent{position:fixed;z-index:30;right:22px;bottom:20px;width:min(480px,calc(100% - 32px));padding:18px 20px;border:1px solid #c8dbe1;border-radius:14px;background:#fff;box-shadow:0 12px 40px #1833483d;color:var(--ink)}
+.analytics-consent h2{font-size:18px;margin:0 0 6px}
+.analytics-consent p{font-size:14px;line-height:1.55;color:#455e6e;margin:0}
+.analytics-consent .privacy-link{min-height:32px;padding:3px 0;margin:3px 0 6px}
+.analytics-consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.analytics-consent-actions button{border-radius:9px;font:inherit;font-size:15px;font-weight:750;min-height:46px;padding:10px 12px;cursor:pointer}
+.analytics-decline{border:1px solid #c4d4de;background:#f5f8fa;color:#235473}
+.analytics-accept{border:1px solid #235473;background:#235473;color:#fff}
+.privacy-dialog{box-sizing:border-box;width:min(600px,calc(100% - 28px));max-height:calc(100dvh - 30px);padding:0;border:1px solid #c8dbe1;border-radius:16px;box-shadow:0 18px 70px #1833484d;background:#fff;color:var(--ink);overflow:auto}
+.privacy-dialog::backdrop{background:rgba(13,35,49,.58)}
+.privacy-dialog header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--border)}
+.privacy-dialog h2{font-size:21px;margin:0}
+.privacy-body{padding:18px 20px 22px;font-size:15px;line-height:1.65}
+.privacy-body h3{font-size:17px;margin:0 0 7px;color:#235473}
+.privacy-body p{margin:0 0 15px;overflow-wrap:anywhere}
+.privacy-body a{color:#235473;text-decoration:underline}
+#analyticsPreference{font-weight:750}
+.analytics-consent :is(button,a):focus-visible,.privacy-dialog :is(button,a):focus-visible,.privacy-open:focus-visible{outline:3px solid #277d87;outline-offset:2px}
+@media(max-width:760px){.analytics-consent{right:12px;bottom:calc(72px + env(safe-area-inset-bottom));width:calc(100% - 24px);padding:13px 15px}.footer-actions{width:100%;justify-content:center}.privacy-dialog header,.privacy-body{padding:16px}.privacy-dialog h2{font-size:19px}}

@@ -96,7 +96,7 @@ function insuranceCard(item){
  const a=href(node('a','insurance-link'),item.url);
  if(item.logo){const img=node('img');img.src=item.logo;img.alt='';img.loading='lazy';a.append(img)}else{const mark=node('span','insurer-wordmark',item.wordmark||item.name);mark.setAttribute('aria-hidden','true');a.append(mark)}a.append(node('span','insurer-name',item.name));a.setAttribute('aria-label',item.name+' 영업 전산 열기');
  const fav=node('button','favorite-button'+(favorites.has(item.id)?' starred':''),favorites.has(item.id)?'★':'☆');
- fav.type='button';fav.setAttribute('aria-label',item.name+(favorites.has(item.id)?' 즐겨찾기 해제':' 즐겨찾기 추가'));fav.setAttribute('aria-pressed',String(favorites.has(item.id)));
+ fav.type='button';fav.dataset.metricInsurer=item.id;fav.setAttribute('aria-label',item.name+(favorites.has(item.id)?' 즐겨찾기 해제':' 즐겨찾기 추가'));fav.setAttribute('aria-pressed',String(favorites.has(item.id)));
  fav.addEventListener('click',()=>{if(favorites.has(item.id))favorites.delete(item.id);else favorites.add(item.id);try{localStorage.setItem('raonFavoriteInsurers',JSON.stringify([...favorites]))}catch{};renderInsurance('home');renderInsurance('all')});
  card.append(a,fav);return card
 }
@@ -120,7 +120,7 @@ function emergencyCard(item){
  const detail=node('div','emergency-info');detail.append(node('strong','emergency-name',item.name));
  if(item.detail)detail.append(node('small','emergency-detail',item.detail));
  detail.append(node('span','emergency-number',item.phone));
- const call=node('a','emergency-call');call.href='tel:'+item.phone.replace(/[^0-9]/g,'');
+ const call=node('a','emergency-call');call.href='tel:'+item.phone.replace(/[^0-9]/g,'');call.dataset.metricInsurer=item.id;
  call.setAttribute('aria-label',item.name+' '+item.phone+' 전화하기');
  call.textContent='전화';
  card.append(logo,detail,call);return card;
@@ -150,6 +150,7 @@ function route(){
  if(activePage==='search')renderFullSearch();
  hideSearch();
  window.scrollTo({top:0,behavior:'instant'});
+ window.dispatchEvent(new CustomEvent('raon:route',{detail:activePage}));
 }
 window.addEventListener('hashchange',route);
 const input=$('globalSearch'),results=$('searchResults');
