@@ -7,6 +7,16 @@ export function kstToday(now=new Date()){const parts=new Intl.DateTimeFormat('en
 export function windowOf(today){const d=date(today);const first=iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)));const end=iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+3,0)));const checkoutEnd=iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+3,7)));return {start:today,first,end,checkoutEnd}}
 const active=b=>['confirmed','pending'].includes(b.status);
 const carConflict=(b,car)=>car!=='no'&&b.car!=='no';
+// Checkout is a display marker, not an availability status.
+export function hasCheckout(day,bookings,window){
+  return day>=window.start&&day<=window.checkoutEnd&&bookings.some(b=>active(b)&&b.end===day);
+}
+// The existing guests' declared vehicle usage is independent of a visitor's new booking choice.
+export function existingVehicleOf(day,bookings,window,phase){
+  if(day<window.start||day>window.checkoutEnd)return null;
+  const values=[...new Set(bookings.filter(b=>active(b)&&(phase==='checkout'?b.end===day:b.start<=day&&day<b.end)).map(b=>['yes','no'].includes(b.car)?b.car:'unknown'))];
+  return values.length===0?null:values.length===1?values[0]:'mixed';
+}
 export function statusOf(day,bookings,window,car){
   if(day<window.start) return 'past';
   if(day>window.checkoutEnd) return 'outsideRange';

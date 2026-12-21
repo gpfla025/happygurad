@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {hasCheckout,existingVehicleOf,statusOf,validate,windowOf} from '../public/rules.mjs';
+const range=windowOf('2026-12-21');
+const pending={start:'2027-01-14',end:'2027-01-16',status:'pending',car:'yes',blockCheckout:false};
+const confirmed={...pending,status:'confirmed'};
+const d='2027-01-16';
+for(const booking of [pending,confirmed]){
+  assert.equal(hasCheckout(d,[booking],range),true);
+  assert.equal(hasCheckout('2027-01-15',[booking],range),false);
+  assert.equal(statusOf('2027-01-15',[booking],range,'no'),booking.status);
+  assert.equal(statusOf(d,[booking],range,'yes'),'carRestricted');
+  assert.equal(statusOf(d,[booking],range,'no'),'available');
+  assert.ok(validate(d,'2027-01-17',[booking],range,'yes'));
+  assert.equal(validate(d,'2027-01-17',[booking],range,'no'),null);
+}
+assert.equal(hasCheckout(d,[{...pending,status:'cancelled'}],range),false);
+assert.equal(hasCheckout(d,[{...pending,status:'blocked'}],range),false);
+assert.equal(hasCheckout(d,[],range),false);
+const next={start:d,end:'2027-01-18',status:'confirmed',car:'no'};
+assert.equal(hasCheckout(d,[confirmed,next],range),true);
+assert.equal(statusOf(d,[confirmed,next],range,'no'),'confirmed');
+assert.ok(validate(d,'2027-01-17',[confirmed,next],range,'no'));
+const manual={...confirmed,blockCheckout:true};
+assert.equal(hasCheckout(d,[manual],range),true);
+assert.equal(statusOf(d,[manual],range,'no'),'blocked');
+assert.ok(validate(d,'2027-01-17',[manual],range,'no'));
+assert.equal(statusOf(d,[{...confirmed,car:'no'}],range,'yes'),'available');
+assert.equal(validate(d,'2027-01-17',[{...confirmed,car:'no'}],range,'yes'),null);
+assert.equal(existingVehicleOf(d,[confirmed],range,'checkout'),'yes');
+assert.equal(existingVehicleOf(d,[confirmed],range,'stay'),null);
+assert.equal(existingVehicleOf(d,[confirmed,next],range,'stay'),'no');
+assert.equal(existingVehicleOf('2027-01-15',[confirmed],range,'stay'),'yes');
+assert.equal(existingVehicleOf(d,[{...confirmed,car:'unknown'}],range,'checkout'),'unknown');
+assert.equal(existingVehicleOf(d,[{...confirmed,status:'cancelled'}],range,'checkout'),null);
+assert.equal(existingVehicleOf(d,[{...confirmed,status:'blocked'}],range,'checkout'),null);
+console.log('PASS: checkout markers, pending/confirmed, cancellation, same-day car restrictions and existing next booking/manual block.');
