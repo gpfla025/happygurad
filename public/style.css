@@ -30,12 +30,10 @@
 .booking-page .calendar-reset:hover:not(:disabled){background:#edf5f7;border-color:#407789}
 .booking-page .calendar-reset:disabled{background:#f5f7f8;color:#8b9aa4;border-color:#dce5eb;cursor:default}
 
-/* Explicit distinction between the current guest and a new arrival. */
-.booking-page .day .existing-vehicle{display:block;font-size:11px;font-weight:650;line-height:1.3;color:#526778;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
-.booking-page .day .checkout-vehicle{color:#805008}
+/* Separate new-arrival eligibility from the checkout marker. */
 .booking-page .day .new-arrival-status{border-top:1px solid #d9c9a4;padding-top:3px;width:100%;line-height:1.3;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
-@media(max-width:760px){.booking-page .day .existing-vehicle,.booking-page .day .new-arrival-status{font-size:10px;letter-spacing:-.04em}}
-@media(max-width:390px){.booking-page .day .existing-vehicle,.booking-page .day .new-arrival-status{font-size:9px}}
+@media(max-width:760px){.booking-page .day .new-arrival-status{font-size:10px;letter-spacing:-.04em}}
+@media(max-width:390px){.booking-page .day .new-arrival-status{font-size:9px}}
 
 /* Stage 3 becomes visibly active even when the PC split layout is already on screen. */
 .booking-page #bookingSelection{transition:background-color .22s,border-color .22s,box-shadow .22s}

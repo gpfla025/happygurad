@@ -23,7 +23,7 @@ const legend=$('calendarContent').querySelector('.legend');
 legend.append(checkoutLegend);
 const checkoutHint=document.createElement('p');
 checkoutHint.className='checkout-hint';
-checkoutHint.textContent='예약·체크아웃에 적힌 차량 정보는 기존 예약자의 신청 내용입니다. 신규 입실 표시(예: 미사용만 가능)는 새로 예약하는 분에게만 해당하며, 기존 예약에는 영향을 주지 않습니다.';
+checkoutHint.textContent='‘신규: 미사용만 가능’은 체크아웃 당일 새로 입실하는 분에게만 해당합니다. 기존 예약에는 영향을 주지 않습니다.';
 legend.after(checkoutHint);
 // Move the existing reset control from the form panel into the calendar.
 // Keeping the same ID preserves the existing reset behavior.
@@ -138,11 +138,7 @@ function render(){
  for(let n=1;n<=last;n++){
   const day=iso(new Date(Date.UTC(y,m,n))),s=available?statusOf(day,bookings,range,car):(day<range.start?'past':day>range.checkoutEnd?'outsideRange':'unavailable');
   const existingCheckout=available&&hasCheckout(day,bookings,range);
-  const checkoutVehicle=existingCheckout?existingVehicleOf(day,bookings,range,'checkout'):null;
-  const stayVehicle=available?existingVehicleOf(day,bookings,range,'stay'):null;
-  const vehicleText={yes:'차량 사용',no:'차량 미사용',unknown:'차량 미확인',mixed:'차량 사용 정보 혼재'};
-  const checkoutVehicleText=checkoutVehicle?vehicleText[checkoutVehicle]:'';
-  const stayVehicleText=stayVehicle?vehicleText[stayVehicle]:'';
+  const hasStay=available&&existingVehicleOf(day,bookings,range,'stay')!==null;
   const selected=day===start||day===end,isRange=start&&end&&day>start&&day<end,endOK=available&&start&&!end&&day>start&&!validate(start,day,bookings,range,car);
   const el=document.createElement('button');el.className='day '+s+(existingCheckout?' checkout-day':'')+(selected?' selected':'')+(isRange?' inrange':'')+(endOK?' endok':'');
   const checkoutOnly=day>range.end&&day<=range.checkoutEnd;
@@ -150,20 +146,17 @@ function render(){
   if(checkoutOnly)el.classList.add('checkoutonly');
   // On a checkout day, state the rule for NEW arrivals independently of
   // the car setting selected by the visitor, while keeping statusOf/validate unchanged.
-  const newArrival=existingCheckout&&!stayVehicle
+  const newArrival=existingCheckout&&!hasStay
     ?checkoutOnly?'신규 입실 기간 외':s==='blocked'?'신규: 예약불가':statusOf(day,bookings,range,'yes')==='carRestricted'?'신규: 미사용만 가능':'신규: 예약가능'
     :null;
   const state=s==='unavailable'?'조회 대기':day===start?'체크인':day===end?'체크아웃':s==='past'?'':newArrival|| (checkoutOnly&&s==='available'?'퇴실만 가능':labels[s]);
-  el.setAttribute('aria-label',display(day)+(existingCheckout?' 기존 예약 체크아웃 '+checkoutVehicleText:'')+(stayVehicle?' 기존 숙박 '+stayVehicleText:'')+' '+(s==='unavailable'?'조회 대기':newArrival|| (checkoutOnly&&s==='available'?'퇴실만 가능':labels[s]))+(day===start?' 체크인 선택':day===end?' 체크아웃 선택':'')+(endOK?' 체크아웃 가능':'')+(selected?' 선택됨':''));
+  el.setAttribute('aria-label',display(day)+(existingCheckout?' 기존 예약 체크아웃':'')+' '+(s==='unavailable'?'조회 대기':newArrival|| (checkoutOnly&&s==='available'?'퇴실만 가능':labels[s]))+(day===start?' 체크인 선택':day===end?' 체크아웃 선택':'')+(endOK?' 체크아웃 가능':'')+(selected?' 선택됨':''));
   el.setAttribute('aria-pressed',String(selected));
   const num=document.createElement('strong');num.textContent=n;el.append(num);
-  const addVehicle=(text,phase)=>{if(!text)return;const v=document.createElement('span');v.className='existing-vehicle '+phase;v.textContent=text;el.append(v)};
   if(existingCheckout){
     const badge=document.createElement('span');badge.className='checkout-badge';badge.textContent='체크아웃';el.append(badge);
-    addVehicle(stayVehicle?'퇴실 '+checkoutVehicleText:'기존 '+checkoutVehicleText,'checkout-vehicle');
   }
   if(state){const small=document.createElement('small');small.textContent=state;if(newArrival&&!selected)small.className='new-arrival-status';el.append(small)}
-  if(stayVehicle)addVehicle(existingCheckout?'숙박 '+stayVehicleText:stayVehicleText,'stay-vehicle');
   if(endOK&&s!=='available'){const tag=document.createElement('span');tag.className='tag';tag.textContent='퇴실 가능';el.append(tag)}
   el.onclick=()=>selectDay(day);$('days').append(el);
  }
